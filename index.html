@@ -68,7 +68,7 @@ function showQuestion(){
  if(sec.title==="Section D: Matching pictures"){
   html+='<div class="choices two">'+q[1].map((a,j)=>'<button class="choice" data-answer="'+j+'">'+pictures[j]+'<div class="piclabel">'+a+'</div></button>').join('')+'</div>';
  }else if(sec.title==="Section C: Matching statements" || sec.title==="Section C: Matching"){
-  html+='<div class="choices">'+q[1].map((a,j)=>'<button class="choice" data-answer="'+j+'"><b>'+a+'.</b> '+sec.defs[j].replace(/^[A-F]\\. /,"")+'</button>').join('')+'</div>';
+  html+='<div class="choices">'+q[1].map((a,j)=>'<button class="choice" data-answer="'+j+'"><b>'+a+'.</b> '+sec.defs[j].replace(/^[A-F]\.\s*/,"")+'</button>').join('')+'</div>';
  }else{html+='<div class="choices '+(q[1].length>3?'two':'')+'">'+q[1].map((a,j)=>'<button class="choice" data-answer="'+j+'">'+String.fromCharCode(65+j)+'. '+a+'</button>').join('')+'</div>'}
  html+='<div id="feedback"></div></div><div class="actions"><button class="btn secondary" onclick="goHome()">Exit quiz</button></div>';
  app.innerHTML=html;app.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.answer)));
